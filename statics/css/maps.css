@@ -218,9 +218,12 @@ li.hide {
     
 
 }
+.btnpicto {
+   width: 2em;
+  border-radius: 50%;
+  height: 2em;
 
-
-
+}
 progress[value] {
   --w: 100%; /* The width */
   /* The background property */

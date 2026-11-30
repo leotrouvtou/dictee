@@ -94,11 +94,10 @@ def createwordPost(weekid):
     subprocess.call(["./tts.sh", str(wordid),  name])
     return json.dumps({'success':True, 'weekid':weekid}), 200, {'ContentType':'application/json'}
 
-@app.route('/deleteWord/<weekid>', methods=['POST'])
-def deletewordPost(weekid):
-    wordid = request.form.get('toDelete')
-    write_db('sql/deleteWord.sql', (wordid))
-    return json.dumps({'success':True, 'weekid':weekid}), 200, {'ContentType':'application/json'}
+@app.route('/deleteWord/<wordid>', methods=['POST'])
+def deletewordPost(wordid):
+    write_db('sql/deleteWord.sql', (wordid,))
+    return json.dumps({'success':True}), 200, {'ContentType':'application/json'}
 
 @app.route('/validateWord/<wordid>', methods=['POST'])
 def validateWordPost(wordid):
@@ -114,6 +113,12 @@ def reloadWordPost(wordid):
     word = request_db('sql/getWord.sql', (wordid,))[0]
     subprocess.call(["./tts.sh", str(wordid),  word['name']])
     return json.dumps({'success':True, 'wordid':wordid}), 200, {'ContentType':'application/json'}
+
+
+@app.route('/reinit/<weekid>', methods=['POST'])
+def reinit(weekid):
+    write_db('sql/reinitWeek.sql', (weekid))
+    return json.dumps({'success':True, 'weekid':weekid}), 200, {'ContentType':'application/json'}
 
 @app.route('/unvalidateWord/<wordid>', methods=['POST'])
 def unvalidateWordPost(wordid):

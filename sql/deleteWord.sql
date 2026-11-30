@@ -1,1 +1,1 @@
-delete from word where id = ?;
+delete from words where id = ?;

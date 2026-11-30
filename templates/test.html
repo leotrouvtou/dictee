@@ -10,6 +10,10 @@
   <h1 class="card">Ton entrainement:</h1>
   <div id="confettiBox"  class="card">
   <ul>
+  <li>
+  Avancement : <br/>
+  <progress id="progresstotal" max="{{words|length}}" value="0"></progress>
+  </li>
   {% for word in words %}
   <li id="{{word.id}}" class="hidden"><p>
   <audio controls id="audio{{word.id}}"
@@ -34,7 +38,8 @@ onclick="check({{word.id}})">Vérifier</button>
   {% endfor %}
   <li class="hidden">
   <img class="play" src="/statics/nice.gif"></img><br/>
-  <progress id="progress" class="max="{{words|length}}" value="0"></progress>
+  Réussite : <br/>
+  <progress id="progress" max="{{words|length}}" value="0"></progress>
   <a href='/week/{{week.id}}'>Retour à la liste des mots de la semaine</a>
   </li>
 </ul>
@@ -78,6 +83,7 @@ function check(wordId){
         document.getElementById('success'+wordId).style.display = 'inline';
         currentLi = document.getElementById(wordId)
         document.getElementById("progress").value = document.getElementById("progress").value+1
+        document.getElementById("progresstotal").value = document.getElementById("progress").value+1
         setTimeout(function(){currentLi.style.display = 'none';},2000);
         setTimeout(function(){currentLi.nextElementSibling.style.display = 'inline';},2000);
         setTimeout(function(){play(currentLi.nextElementSibling.id)},2400);
@@ -92,6 +98,7 @@ function check(wordId){
       success: function(data){
         setTimeout(function(){document.getElementById('audio'+wordId).style.display = 'none';},700);
         setTimeout(function(){document.getElementById('verif'+wordId).style.display = 'inline';},700);
+        document.getElementById("progresstotal").value = document.getElementById("progress").value+1
         document.getElementById('wrong'+wordId).style.display = 'inline';
         setTimeout(function(){document.getElementById('next'+wordId).style.display = 'inline';},700);
       }

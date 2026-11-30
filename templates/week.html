@@ -21,20 +21,22 @@ onclick="add()">Ajouter un mot</button><br/>
   <li><progress max="{{week.total}}" value="{{week.known}}"></progress></li>
 
     {% for word in words %}
-     <li> <p>{{word.name}} <!-- <button  class="btn btn-success centered" -->
-           <!-- onclick="delete({{word.id}})">Supprimer le
-                mot</button>
-  <button  class="btn btn-success centered"
-onclick="regenerate({{word.id}})">Regénérer</button> -->
-  {% if word.success == true %}
+  <li> <p>  {% if word.success == true %}
 <img class="picto" src="/statics/valid.png/">
 
 
 {% else %}
 <img class="picto"  src="/statics/invalid.png/">
 {% endif %}
+  {{word.name}} <button  class="btnpicto"
+           onclick="deleteWord({{word.id}})"><img class="picto" src="/statics/trash.png/"></button>
+  <!-- <button  class="btn btn-success centered"
+onclick="regenerate({{word.id}})">Regénérer</button> -->
+
   </p></li>
-    {% endfor %}
+  {% endfor %}
+<li><p> <button  class="btn btn-error centered"
+onclick="reinit({{week.id}})">Invalider les mots</button></p></li>
     </ul>
 
   </div>
@@ -72,25 +74,36 @@ onclick="regenerate({{word.id}})">Regénérer</button> -->
         }
       });
     }
+    function reinit(weekid){
+      $.ajax({
+        type: "POST",
+        url: "/reinit/"+weekid,
+        dataType: "json",
+        traditional: true,
+        success: function(data){
+          loc = '/week/{{week.id}}'
+          window.location = loc
+        }
+      });
+    }
 
     function test(){
       loc = '/test/{{week.id}}'
       window.location = loc
     }
-    
-    // function delete( wordId ) {
-    //   $.ajax({
-    //     type: "POST",
-    //     url: "/deleteWord/{{week.id}}",
-    //     dataType: "json",
-    //     traditional: true,
-    //     data: {toDelete: wordId},
-    //     success: function(data){
-    //       loc = '/week/{{week.id}}'
-    //       window.location = loc
-    //     }
-    //   });
-    // }
+
+function deleteWord(wordId){
+      $.ajax({
+        type: "POST",
+        url: "/deleteWord/"+wordId,
+        dataType: "json",
+        traditional: true,
+        success: function(data){
+          loc = '/week/{{week.id}}'
+          window.location = loc
+        }
+      });
+    }
 
   $("input").keyup(function(event) {
     if (event.keyCode === 13) {
