@@ -11,8 +11,8 @@
   <div id="confettiBox"  class="card">
   <ul>
   <li>
-  Avancement : <br/>
-  <progress id="progresstotal" max="{{words|length}}" value="0"></progress>
+  Il te reste <span id="val">{{words|length}}</span> mot(s) <br/>
+  {# <progress id="progresstotal" max="{{words|length}}" value="0"></progress> #}
   </li>
   {% for word in words %}
   <li id="{{word.id}}" class="hidden"><p>
@@ -37,8 +37,8 @@ onclick="check({{word.id}})">Vérifier</button>
   </p></li>
   {% endfor %}
   <li class="hidden">
-  <img class="play" src="/statics/nice.gif"></img><br/>
-  Réussite : <br/>
+  <img class="play" class="play" src="/statics/nice.gif"></img><br/>
+  tu as réussi <span id="score">0</span> mot(s) sur {{words|length}}<br/>
   <progress id="progress" max="{{words|length}}" value="0"></progress>
   <a href='/week/{{week.id}}'>Retour à la liste des mots de la semaine</a>
   </li>
@@ -83,7 +83,8 @@ function check(wordId){
         document.getElementById('success'+wordId).style.display = 'inline';
         currentLi = document.getElementById(wordId)
         document.getElementById("progress").value = document.getElementById("progress").value+1
-        document.getElementById("progresstotal").value = document.getElementById("progress").value+1
+        document.getElementById("score").textContent =  parseInt(document.getElementById("score").textContent) +1
+        document.getElementById("val").textContent =  parseInt(document.getElementById("val").textContent) -1
         setTimeout(function(){currentLi.style.display = 'none';},2000);
         setTimeout(function(){currentLi.nextElementSibling.style.display = 'inline';},2000);
         setTimeout(function(){play(currentLi.nextElementSibling.id)},2400);
@@ -98,7 +99,7 @@ function check(wordId){
       success: function(data){
         setTimeout(function(){document.getElementById('audio'+wordId).style.display = 'none';},700);
         setTimeout(function(){document.getElementById('verif'+wordId).style.display = 'inline';},700);
-        document.getElementById("progresstotal").value = document.getElementById("progress").value+1
+        document.getElementById("val").textContent =  parseInt(document.getElementById("val").textContent) -1
         document.getElementById('wrong'+wordId).style.display = 'inline';
         setTimeout(function(){document.getElementById('next'+wordId).style.display = 'inline';},700);
       }

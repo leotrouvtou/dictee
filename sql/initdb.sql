@@ -47,3 +47,13 @@ AFTER update
 BEGIN
 update weeks set known=(select count(*) from words where weekid=new.weekid and success=true) where weeks.id=new.weekid;
 end;
+
+
+
+drop TRIGGER on_delete_update_words;
+CREATE TRIGGER IF NOT EXISTS on_delete_update_words
+AFTER delete
+   ON words
+BEGIN
+update weeks set known=(select count(*) from words where weekid=OLD.weekid and success=true), total=(select count(*) from words where weekid=OLD.weekid)  where weeks.id=OLD.weekid;
+end;

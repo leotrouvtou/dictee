@@ -17,7 +17,7 @@ onclick="test()">Lancer un test</button><br/>
   <button  class="btn btn-success centered"
 onclick="add()">Ajouter un mot</button><br/>
   <ul class="words card"><br/>
-  Tu connais {{week.known}} mots sur {{week.total}} !
+  Tu connais {{week.known}} mot(s) sur {{week.total}} !
   <li><progress max="{{week.total}}" value="{{week.known}}"></progress></li>
 
     {% for word in words %}
@@ -28,17 +28,20 @@ onclick="add()">Ajouter un mot</button><br/>
 {% else %}
 <img class="picto"  src="/statics/invalid.png/">
 {% endif %}
-  {{word.name}} <button  class="btnpicto"
+  {{word.name}} <button  class="btnpicto  {% if edit != "true" %} hidden {% endif %}" 
            onclick="deleteWord({{word.id}})"><img class="picto" src="/statics/trash.png/"></button>
   <!-- <button  class="btn btn-success centered"
 onclick="regenerate({{word.id}})">Regénérer</button> -->
 
   </p></li>
   {% endfor %}
-<li><p> <button  class="btn btn-error centered"
+<li><p> <button  class="btn btn-error centered {% if edit != "true" %}hidden{% endif %}"
 onclick="reinit({{week.id}})">Invalider les mots</button></p></li>
+  <li ><p> <button  class="btn btn-error centered {% if edit == "true" %}hidden{% endif %}"
+onclick="edit({{week.id}})">Modifier la semaine</button></p></li>
+  <li><p> <button  class="btn btn-error centered {% if edit != "true" %}hidden{% endif %}"
+onclick="notedit({{week.id}})">Ne plus modifier la semaine</button></p></li>
     </ul>
-
   </div>
   </body>
   <script>
@@ -52,12 +55,12 @@ onclick="reinit({{week.id}})">Invalider les mots</button></p></li>
         traditional: true,
         data: {name: name},
         success: function(data){
-          loc = '/week/{{week.id}}'
+          loc = '/week/{{week.id}}?edit={{edit}}'
           window.location = loc
         }
       });
       }else {
-         loc = '/week/{{week.id}}'
+         loc = '/week/{{week.id}}?edit={{edit}}'
         window.location = loc
       }
     }
@@ -69,7 +72,7 @@ onclick="reinit({{week.id}})">Invalider les mots</button></p></li>
         dataType: "json",
         traditional: true,
         success: function(data){
-          loc = '/week/{{week.id}}'
+          loc = '/week/{{week.id}}?edit={{edit}}'
           window.location = loc
         }
       });
@@ -81,14 +84,23 @@ onclick="reinit({{week.id}})">Invalider les mots</button></p></li>
         dataType: "json",
         traditional: true,
         success: function(data){
-          loc = '/week/{{week.id}}'
+          loc = '/week/{{week.id}}?edit={{edit}}'
           window.location = loc
         }
       });
     }
+    function edit(weekid){
+      loc = '/week/{{week.id}}?edit=true'
+      window.location = loc
+    }
+
+    function notedit(weekid){
+      loc = '/week/{{week.id}}'
+      window.location = loc
+    }
 
     function test(){
-      loc = '/test/{{week.id}}'
+      loc = '/test/{{week.id}}?edit={{edit}}'
       window.location = loc
     }
 
@@ -99,7 +111,7 @@ function deleteWord(wordId){
         dataType: "json",
         traditional: true,
         success: function(data){
-          loc = '/week/{{week.id}}'
+          loc = '/week/{{week.id}}?edit={{edit}}'
           window.location = loc
         }
       });

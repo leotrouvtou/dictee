@@ -73,9 +73,10 @@ def dir_listing(req_path):
 
 @app.route('/week/<weekid>')
 def week(weekid=1):
+    edit = request.args.get('edit')
     words = request_db('sql/listWords.sql', (weekid,))
     currentWeek = request_db('sql/getWeek.sql', (weekid,))[0]
-    return render_template('week.html', words = words, week=currentWeek)
+    return render_template('week.html', words = words, week=currentWeek, edit=edit)
 
 @app.route('/test/<weekId>')
 def test(weekId=1):
