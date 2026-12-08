@@ -10,6 +10,7 @@ import requests, split, json
 import sqlite3 as sql
 from flask import jsonify
 import math
+from random import shuffle
 
 
 app = Flask(__name__)
@@ -84,6 +85,14 @@ def test(weekId=1):
     currentWeek = request_db('sql/getWeek.sql', (weekId,))[0]
     return render_template('test.html', words = words, week=currentWeek)
 
+
+@app.route('/table/<number>')
+def table(number=1):
+    words = []
+    for i in range(2, 11):
+        words.append(i)
+    shuffle(words)
+    return render_template('table.html', words = words, number=number)
 
 
 @app.route('/createWord/<weekid>', methods=['POST'])
